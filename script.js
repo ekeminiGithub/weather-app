@@ -21,17 +21,18 @@ async function getWeather() {
     const latitude = location.latitude;
     const longitude = location.longitude;
 
-    const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`;
+   const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m`;
     const weatherResponse = await fetch(weatherUrl);
     const weatherData = await weatherResponse.json();
 
     result.innerHTML = `
       <h2>${location.name}, ${location.country}</h2>
-      <p>Temperature: ${weatherData.current_weather.temperature}°C</p>
-      <p>Wind Speed: ${weatherData.current_weather.windspeed} km/h</p>
+      Temperature: ${weatherData.current.temperature_2m}°C
+      Wind Speed: ${weatherData.current.wind_speed_10m} km/h
       <p>Weather Code: ${weatherData.current_weather.weathercode}</p>
     `;
   } catch (error) {
-    result.innerHTML = "Error fetching weather data.";
-  }
+    console.error(error);
+    result.innerHTML = `Error: ${error.message}`;
+}
 }
