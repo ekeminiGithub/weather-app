@@ -1,6 +1,6 @@
 # Weather App
 
-A simple weather application built with HTML, CSS, and JavaScript. The app uses the Fetch API to get weather information from an external weather API and displays the result to the user.
+A simple weather application built with HTML, CSS, and JavaScript using the Fetch API. The app fetches live weather data from an external weather API and displays the result to the user.
 
 ## Features
 
